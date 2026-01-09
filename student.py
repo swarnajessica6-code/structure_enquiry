@@ -1,37 +1,54 @@
+import sys
 def calculate_grade(avg):
-    if avg >= 90:
+    if 90 <= avg <= 100:
         return "S"
-    elif avg >= 80:
+    elif 80 <= avg < 90:
         return "A"
-    elif avg >= 65:
+    elif 65 <= avg < 80:
         return "B"
-    elif avg >= 50:
+    elif 50 <= avg < 65:
         return "C"
-    elif avg >= 40:
+    elif 40 <= avg < 50:
         return "D"
     else:
         return "F"
 
+def print_grade_table():
+    print("===== GRADING CRITERIA =====")
+    print("+------------+---------+")
+    print("| Marks (%)  | Grade   |")
+    print("+------------+---------+")
+    print("| 90 - 100   |   S     |")
+    print("| 80 - 89    |   A     |")
+    print("| 65 - 79    |   B     |")
+    print("| 50 - 64    |   C     |")
+    print("| 40 - 49    |   D     |")
+    print("| Below 40   |   F     |")
+    print("+------------+---------+")
 
-# Accept student details
-name = input("Enter Student Name: ")
-department = input("Enter Department: ")
-semester = input("Enter Semester: ")
+def main():
+    if len(sys.argv) != 7:
+        print("Usage: python Student.py <name> <department> <semester> <m1> <m2> <m3>")
+        sys.exit(1)
 
-mark1 = float(input("Enter marks in Subject 1: "))
-mark2 = float(input("Enter marks in Subject 2: "))
-mark3 = float(input("Enter marks in Subject 3: "))
+    name = sys.argv[1]
+    department = sys.argv[2]
+    semester = sys.argv[3]
+    marks1 = int(sys.argv[4])
+    marks2 = int(sys.argv[5])
+    marks3 = int(sys.argv[6])
 
-# Calculate average
-average = (mark1 + mark2 + mark3) / 3
+    average = (marks1 + marks2 + marks3) / 3
+    grade = calculate_grade(average)
 
-# Get grade
-grade = calculate_grade(average)
+    print_grade_table()
 
-# Display output
-print("\n----- Student Details -----")
-print("Name:", name)
-print("Department:", department)
-print("Semester:", semester)
-print("Average Marks:", round(average, 2))
-print("Grade:", grade)
+    print("\n===== STUDENT DETAILS =====")
+    print(f"Name       : {name}")
+    print(f"Department : {department}")
+    print(f"Semester   : {semester}")
+    print(f"Average    : {average:.2f}")
+    print(f"Grade      : {grade}")
+
+if __name__ == "__main__":
+    main()
